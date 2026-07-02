@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Runs every minute, picks up QUEUED CampaignRecipient rows, sends via Twilio.
+# This replaces a persistent worker process — see docs/ARCHITECTURE.md.
+[functions."sms-queue-processor"]
+  schedule = "@every 1m"
+
+# Twilio POSTs inbound SMS replies here.
+[functions."twilio-inbound"]
+
+# Twilio POSTs delivery status updates (sent/delivered/failed) here.
+[functions."twilio-status"]
